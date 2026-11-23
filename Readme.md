@@ -1,4 +1,4 @@
-![Architecture Diagram](images\gp_pipeline_architecture.jpg)
+![Architecture Diagram](images/gp_pipeline_architecture.jpg)
 
 # Notes on Architecture
 

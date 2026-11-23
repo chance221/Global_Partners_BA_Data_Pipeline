@@ -102,8 +102,6 @@ jobs:
 
       - run: pip install build
 
-      # packages.find includes only python_scripts*, so config/ and glue_jobs/
-      # are deliberately NOT in the wheel. They upload separately below.
       - name: Build the wheel
         run: python -m build --wheel
      
@@ -134,12 +132,7 @@ jobs:
           echo "ARTIFACT_PREFIX=${PREFIX}" >> "$GITHUB_STEP_SUMMARY"
           aws s3 ls "${PREFIX}/" --recursive --human-readable
 
-      # Must follow the upload: until the artifacts exist at this prefix, a
-      # repointed job would reference a wheel that is not there yet.
-      #
-      # The job name comes from the filename, so capturing a new job with
-      # infra/glue/capture_jobs.sh is all it takes for CI to manage it.
-      #
+      
       # NOTE this makes the repo authoritative. A change made in the Glue
       # console and not captured back is reverted on the next push to main.
       - name: Point the Glue jobs at this build
@@ -157,15 +150,7 @@ jobs:
 
       # After the jobs, because a trigger's actions name them -- and a trigger
       # created against a job that is mid-repoint would fire at the old build.
-      #
-      # Create-or-update rather than update: a workflow has no parameters to
-      # get wrong, so there is no manual-first argument for it, and a fresh
-      # account should come up from a push alone.
-      #
-      # The two calls take DIFFERENT shapes. TriggerUpdate cannot carry Type
-      # or WorkflowName, because Glue will not let a trigger change either, so
-      # prepare_workflow.py emits one document for create and another for
-      # update rather than one document for both.
+      
       #
       # Nothing here arms the clock. CI has no glue:StartTrigger, so a push can
       # change WHAT the schedule does but never WHETHER it runs:
