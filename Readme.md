@@ -1,4 +1,4 @@
-![Architecture Diagram](images/gp_pipeline_architecture.jpg)
+![Architecture Diagram](images/GlobalPartners_ArchitectureFinal.png)
 
 # Notes on Architecture
 
